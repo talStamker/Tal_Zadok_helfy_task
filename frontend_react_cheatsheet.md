@@ -2125,8 +2125,9 @@ npm run dev
     כדי להעתיק קוד מגיט האב ניכנס לטרמינל git clone https://github.com/talStamker/Services.git
     cd Services
     git remote remove origin
-    git remote add origin https://github.com/talStamker/Incidents.gitGet-ChildItem -Recurse -File | Where-Object { $_.Name -like "*Service*" } | Rename-Item -NewName { $_.Name -replace "Service", "Incident" }
+    git remote add origin https://github.com/talStamker/Incidents.git
+    Get-ChildItem -Recurse -File | Where-Object { $_.Name -like "*Service*" } | Rename-Item -NewName { $_.Name -replace "Service", "Incident" }
     משנים את שם התיקייה ב-explorer
   צריך לעשותnpm install
-שינוי כל שמותהקבצים Get-ChildItem -Recurse -File | Where-Object { $_.Name -like "*Service*" } | Rename-Item -NewName { $_.Name -replace "Service", "Incident" }
+שינוי כל שמותהקבצים Get-ChildItem -Recurse | Sort-Object FullName -Descending | Where-Object { $_.Name -like "*Service*" } | Rename-Item -NewName { $_.Name -replace "Service", "Incident" }
 שינוי תיקיות 
