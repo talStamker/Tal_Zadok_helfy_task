@@ -2127,3 +2127,4 @@ npm run dev
     git remote remove origin
     git remote add origin https://github.com/talStamker/Incidents.git
     משנים את שם התיקייה ב-explorer
+  צריך לעשות npm install
