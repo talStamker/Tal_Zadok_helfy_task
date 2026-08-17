@@ -30,7 +30,7 @@ export default function TaskList({ tasks, onAdd, onEdit, onDelete, isError,onTog
                 key={task.id}
                 task={task}
                 onEdit={onEdit}
-                onDelete={onDelete},
+                onDelete={onDelete}
                 onToggle={onToggle}
               />
             ))
