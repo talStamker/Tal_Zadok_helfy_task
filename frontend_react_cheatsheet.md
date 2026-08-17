@@ -2130,4 +2130,6 @@ npm run dev
     משנים את שם התיקייה ב-explorer
   צריך לעשותnpm install
 שינוי כל שמותהקבצים Get-ChildItem -Recurse | Sort-Object FullName -Descending | Where-Object { $_.Name -like "*Service*" } | Rename-Item -NewName { $_.Name -replace "Service", "Incident" }
-שינוי תיקיות 
+שינוי תיקיות
+http://localhost:5173/
+http://localhost:5000/api/incidents
