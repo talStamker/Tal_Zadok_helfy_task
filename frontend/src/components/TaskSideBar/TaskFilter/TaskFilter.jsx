@@ -1,8 +1,8 @@
-import "./ServiceFilter.css";
+import "./taskFilter.css";
 
-export default function ServiceFilter({ value, onChange }) {
+export default function taskFilter({ value, onChange }) {
     return (
-        <div className="service-filter">
+        <div className="task-filter">
             <label htmlFor="status-filter">Status</label>
 
             <select
@@ -11,9 +11,8 @@ export default function ServiceFilter({ value, onChange }) {
                 onChange={(e) => onChange(e.target.value)}
             >
                 <option value="">All</option>
-                <option value="healthy">Healthy</option>
-                <option value="degraded">Degraded</option>
-                <option value="down">Down</option>
+                <option value="true">Completed</option>
+                <option value="false">Pending</option>
             </select>
         </div>
     );

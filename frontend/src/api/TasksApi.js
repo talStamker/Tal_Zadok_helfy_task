@@ -1,5 +1,5 @@
-// GET    /api/services
-async function getServices(search = "", status = "") {
+// GET    /api/tasks
+async function gettasks(search = "", status = "") {
   try {
     const params = new URLSearchParams();
 
@@ -12,7 +12,7 @@ async function getServices(search = "", status = "") {
     }
 
     const response = await fetch(
-      `http://localhost:5000/api/services?${params.toString()}`
+      `http://localhost:5000/api/tasks?${params.toString()}`
     );
 
     if (!response.ok) {
@@ -26,11 +26,11 @@ async function getServices(search = "", status = "") {
     console.error(error);
   }
 }
-// GET    /api/services/:id
-async function getService(id) {
+// GET    /api/tasks/:id
+async function gettask(id) {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/services/${id}`
+      `http://localhost:5000/api/tasks/${id}`
     );
 
     if (!response.ok) {
@@ -45,18 +45,18 @@ async function getService(id) {
     throw error;
   }
 }
-// POST   /api/services
-async function createService(service) {
+// POST   /api/tasks
+async function createtask(task) {
   try {
-    // console.log(service)
+    // console.log(task)
     const response = await fetch(
-      "http://localhost:5000/api/services",
+      "http://localhost:5000/api/tasks",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(service),
+        body: JSON.stringify(task),
       }
     );
     // console.log(response.ok)
@@ -73,11 +73,11 @@ async function createService(service) {
     throw error;
   }
 }
-// PUT    /api/services/:id
-async function updateService(id, service) {
+// PUT    /api/tasks/:id
+async function updatetask(id, task) {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/services/${id}`,
+      `http://localhost:5000/api/tasks/${id}`,
       {
         method: "PUT",
 
@@ -85,7 +85,7 @@ async function updateService(id, service) {
           "Content-Type": "application/json",
         },
 
-        body: JSON.stringify(service),
+        body: JSON.stringify(task),
       }
     );
 
@@ -101,12 +101,40 @@ async function updateService(id, service) {
     throw error;
   }
 }
-//DELETE /api/services/:id
-
-async function deleteService(id) {
+// PATCH    /api/tasks/:id
+async function updatetaskforPatch(id, task) {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/services/${id}`,
+      `http://localhost:5000/api/tasks/${id}/toggle`,
+      {
+        method: "PATCH",
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify(task),
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`Request failed: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+}
+//DELETE /api/tasks/:id
+
+async function deletetask(id) {
+  try {
+    const response = await fetch(
+      `http://localhost:5000/api/tasks/${id}`,
       {
         method: "DELETE",
       }
@@ -126,9 +154,10 @@ async function deleteService(id) {
   }
 }
 export {
-  getServices,
-  getService,
-  createService, 
-  updateService,
-  deleteService
+  gettasks,
+  gettask,
+  createtask, 
+  updatetask,
+  deletetask,
+  updatetaskforPatch
 };

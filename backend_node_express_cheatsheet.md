@@ -125,26 +125,26 @@ req.headers
 
 POST:
 
-app.post("/api/services", (req, res) => {
+app.post("/api/tasks", (req, res) => {
   const { name, status, responseTime, errors } = req.body;
 
   if (!name) {
     return res.status(404).json({
-      message: "Service not found"
+      message: "task not found"
     });
   }
 
-  const newService = {
-    id: services.length + 1,
+  const newtask = {
+    id: tasks.length + 1,
     name,
     status,
     responseTime,
     errors
   };
 
-  services.push(newService);
-  console.log(newService)
-  res.status(201).json(newService);
+  tasks.push(newtask);
+  console.log(newtask)
+  res.status(201).json(newtask);
 });
 
 
@@ -165,23 +165,23 @@ app.post("/api/services", (req, res) => {
 ============================================================
 7. req.params
 ============================================================
-רואים אתזה בטרמינל אחרי שנכנסים- http://localhost:5000/api/services/1
+רואים אתזה בטרמינל אחרי שנכנסים- http://localhost:5000/api/tasks/1
 מביא פריט אחד לפי id
 Route:
 
-app.get("/api/services/:id", (req, res) => {
+app.get("/api/tasks/:id", (req, res) => {
   console.log(req.params.id);
    const id = Number(req.params.id);
 
-  const service = services.find((service) => service.id === id);
+  const task = tasks.find((task) => task.id === id);
 
-  if (!service) {
+  if (!task) {
     return res.status(404).json({
-      message: "Service not found"
+      message: "task not found"
     });
   }
 
-  res.json(service);
+  res.json(task);
 });
 
 
@@ -427,37 +427,37 @@ id מתוך URL.
 17. PUT — עדכון
 ============================================================
 
-app.put("/api/services/:id", (req, res) => {
+app.put("/api/tasks/:id", (req, res) => {
   const id = Number(req.params.id);
 
-  const service = services.find(
-    (service) => service.id === id
+  const task = tasks.find(
+    (task) => task.id === id
   );
 
-  if (!service) {
+  if (!task) {
     return res.status(404).json({
-      message: "service not found"
+      message: "task not found"
     });
   }
 
   const { name, status, responseTime, errors } = req.body;
 
   if (name !== undefined) {
-    service.name = name;
+    task.name = name;
   }
 
   if (status !== undefined) {
-    service.status = status;
+    task.status = status;
   }
   if (responseTime !== undefined) {
-    service.responseTime = responseTime;
+    task.responseTime = responseTime;
   }
 
   if (errors !== undefined) {
-    service.errors = errors;
+    task.errors = errors;
   }
-console.log(service);
-  res.status(200).json(service);
+console.log(task);
+  res.status(200).json(task);
 });
 
 
@@ -1149,4 +1149,4 @@ node server.js
 את אמורה לראות:
 Server running on port 5000
 ctl + c עוצר הרצה
-מופיע כאן http://localhost:5000/api/services
+מופיע כאן http://localhost:5000/api/tasks

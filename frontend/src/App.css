@@ -38,7 +38,7 @@ body {
    Sidebar
 ========================= */
 
-.app > .service-sidebar {
+.app > .task-sidebar {
     flex-shrink: 0;
 }
 
@@ -90,7 +90,7 @@ body {
         flex-direction: column;
     }
 
-    .app > .service-sidebar {
+    .app > .task-sidebar {
         width: 100%;
     }
 

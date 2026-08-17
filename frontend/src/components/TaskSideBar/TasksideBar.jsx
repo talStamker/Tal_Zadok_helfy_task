@@ -1,9 +1,9 @@
 import { useState } from "react";
-import "./ServiceSidebar.css";
-import ServiceSearch from "./ServiceSearch/ServiceSearch";
-import ServiceFilter from "./ServiceFilter/ServiceFilter";
+import "./tasksidebar.css";
+import Tasksearch from "./Tasksearch/Tasksearch";
+import TaskFilter from "./TaskFilter/TaskFilter";
 
-export default function ServiceSidebar({ onFilterChange }) {
+export default function Tasksidebar({ onFilterChange }) {
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("");
 
@@ -36,19 +36,19 @@ export default function ServiceSidebar({ onFilterChange }) {
     };
 
     return (
-        <aside className="service-sidebar">
+        <aside className="task-sidebar">
 
             <h3>Filters</h3>
 
             <div className="sidebar-section">
-                <ServiceSearch
+                <Tasksearch
                     value={search}
                     onChange={handleSearchChange}
                 />
             </div>
 
             <div className="sidebar-section">
-                <ServiceFilter
+                <TaskFilter
                     value={status}
                     onChange={handleStatusChange}
                 />

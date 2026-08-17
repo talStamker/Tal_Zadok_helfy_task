@@ -8,7 +8,7 @@ export default function AddButton({ onClick }) {
             onClick={onClick}
         >
             <i className="bi bi-plus-lg"></i>
-            <span>Add Service</span>
+            <span>Add task</span>
         </button>
     );
 }

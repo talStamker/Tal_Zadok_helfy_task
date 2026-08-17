@@ -1,4 +1,4 @@
-.service-search {
+.task-search {
     display: flex;
     align-items: center;
 
@@ -14,17 +14,17 @@
     background: white;
 }
 
-.service-search:focus-within {
+.task-search:focus-within {
     border-color: #198754;
     box-shadow: 0 0 0 2px rgba(25, 135, 84, 0.15);
 }
 
-.service-search i {
+.task-search i {
     color: #666;
     font-size: 14px;
 }
 
-.service-search input {
+.task-search input {
     width: 100%;
 
     border: none;
@@ -33,6 +33,6 @@
     font-size: 14px;
 }
 
-.service-search input::placeholder {
+.task-search input::placeholder {
     color: #999;
 }

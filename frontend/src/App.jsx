@@ -1,228 +1,186 @@
-
 import { useEffect, useState } from "react";
 
-import {
-    getServices,
-    createService,
-    updateService,
-    deleteService
-} from "./api/servicesApi";
+import { gettasks, createtask, updatetask, deletetask ,updatetaskforPatch} from "./api/tasksApi";
 
-import ServiceList from "./components/ServiceList/ServiceList";
-import ServiceSidebar from "./components/ServiceSideBar/ServiceSidebar";
-import AddServiceModal from "./components/ServiceModal/add/AddServiceModal";
-import EditServiceModal from "./components/ServiceModal/edit/EditServiceModal";
+import TaskList from "./components/taskList/taskList";
+import Tasksidebar from "./components/Tasksidebar/Tasksidebar";
+import AddtaskModal from "./components/taskModal/add/AddtaskModal";
+import EdittaskModal from "./components/taskModal/edit/EdittaskModal";
 
 import "./App.css";
 
-
 function App() {
+  // All tasks displayed on the screen
+  const [tasks, settasks] = useState([]);
 
-    // All services displayed on the screen
-    const [services, setServices] = useState([]);
+  // Search + filter
+  const [filters, setFilters] = useState({
+    search: "",
+    status: "",
+  });
 
-    // Search + filter
-    const [filters, setFilters] = useState({
-        search: "",
-        status: ""
-    });
+  // Add modal
+  const [showAddModal, setShowAddModal] = useState(false);
 
-    // Add modal
-    const [showAddModal, setShowAddModal] = useState(false);
+  // Edit modal
+  const [showEditModal, setShowEditModal] = useState(false);
 
-    // Edit modal
-    const [showEditModal, setShowEditModal] = useState(false);
+  // task currently being edited
+  const [selectedtask, setSelectedtask] = useState(null);
 
-    // Service currently being edited
-    const [selectedService, setSelectedService] = useState(null);
+  // Error message
+  const [error, setError] = useState("");
 
-    // Error message
-    const [error, setError] = useState("");
+  // =========================
+  // GET tasks
+  // =========================
 
+  useEffect(() => {
+    loadtasks();
+  }, [filters]);
 
-    // =========================
-    // GET SERVICES
-    // =========================
+  async function loadtasks() {
+    try {
+      setError("");
 
-    useEffect(() => {
-        loadServices();
-    }, [filters]);
+      const data = await gettasks(filters.search, filters.status);
 
+      settasks(data);
+    } catch (error) {
+      console.error(error);
 
-    async function loadServices() {
-
-        try {
-
-            setError("");
-
-            const data = await getServices(
-                filters.search,
-                filters.status
-            );
-
-            setServices(data);
-
-        } catch (error) {
-
-            console.error(error);
-
-            setError("Failed to load services");
-        }
+      setError("Failed to load tasks");
     }
+  }
 
+  // =========================
+  // ADD
+  // =========================
 
-    // =========================
-    // ADD
-    // =========================
+  function openAddModal() {
+    setShowAddModal(true);
+  }
 
-    function openAddModal() {
-        setShowAddModal(true);
+  function closeAddModal() {
+    setShowAddModal(false);
+  }
+
+  async function handleAddtask(newtask) {
+    try {
+      setError("");
+
+      await createtask(newtask);
+
+      setShowAddModal(false);
+
+      // Load the list again with the current search/filter
+      await loadtasks();
+    } catch (error) {
+      console.error(error);
+
+      setError("Failed to add task");
     }
+  }
 
+  // =========================
+  // EDIT
+  // =========================
 
-    function closeAddModal() {
-        setShowAddModal(false);
+  function openEditModal(task) {
+    setSelectedtask(task);
+
+    setShowEditModal(true);
+  }
+
+  function closeEditModal() {
+    setShowEditModal(false);
+
+    setSelectedtask(null);
+  }
+
+  async function handleEdittask(updatedtask) {
+    try {
+      setError("");
+
+      await updatetask(selectedtask.id, updatedtask);
+
+      setShowEditModal(false);
+
+      setSelectedtask(null);
+
+      // Load updated list
+      await loadtasks();
+    } catch (error) {
+      console.error(error);
+
+      setError("Failed to update task");
     }
+  }
 
+  // =========================
+  // DELETE
+  // =========================
 
-    async function handleAddService(newService) {
+  async function handleDeletetask(id) {
+    try {
+      setError("");
 
-        try {
+      await deletetask(id);
 
-            setError("");
+      // Remove it immediately from the displayed list
+      settasks((currenttasks) => currenttasks.filter((task) => task.id !== id));
+    } catch (error) {
+      console.error(error);
 
-            await createService(newService);
-
-            setShowAddModal(false);
-
-            // Load the list again with the current search/filter
-            await loadServices();
-
-        } catch (error) {
-
-            console.error(error);
-
-            setError("Failed to add service");
-        }
+      setError("Failed to delete task");
     }
-
-
+  }
     // =========================
-    // EDIT
-    // =========================
-
-    function openEditModal(service) {
-
-        setSelectedService(service);
-
-        setShowEditModal(true);
+  // PATCH
+  // =========================
+  const handleToggle = async (task) => {
+    try {
+      await updatetaskforPatch(task.id, {
+        completed: !task.completed,
+      });
+    } catch (error) {
+      console.error(error);
     }
+  };
+  // =========================
+  // RENDER
+  // =========================
 
+  return (
+    <div className="app">
+      <Tasksidebar onFilterChange={setFilters} />
 
-    function closeEditModal() {
-
-        setShowEditModal(false);
-
-        setSelectedService(null);
-    }
-
-
-    async function handleEditService(updatedService) {
-
-        try {
-
-            setError("");
-
-            await updateService(
-                selectedService.id,
-                updatedService
-            );
-
-            setShowEditModal(false);
-
-            setSelectedService(null);
-
-            // Load updated list
-            await loadServices();
-
-        } catch (error) {
-
-            console.error(error);
-
-            setError("Failed to update service");
-        }
-    }
-
-
-    // =========================
-    // DELETE
-    // =========================
-
-    async function handleDeleteService(id) {
-
-        try {
-
-            setError("");
-
-            await deleteService(id);
-
-            // Remove it immediately from the displayed list
-            setServices((currentServices) =>
-                currentServices.filter(
-                    (service) => service.id !== id
-                )
-            );
-
-        } catch (error) {
-
-            console.error(error);
-
-            setError("Failed to delete service");
-        }
-    }
-
-
-    // =========================
-    // RENDER
-    // =========================
-
-    return (
-        <div className="app">
-        <ServiceSidebar
-        onFilterChange={setFilters}
-    />
-
-    <main className="main-content">
-
-        <ServiceList
-            services={services}
-            onAdd={openAddModal}
-            onEdit={openEditModal}
-            onDelete={handleDeleteService}
-            isError={error}
+      <main className="main-content">
+        <TaskList
+          tasks={tasks}
+          onAdd={openAddModal}
+          onEdit={openEditModal}
+          onDelete={handleDeletetask}
+          isError={error}
+          onToggle = {handleToggle}
         />
+      </main>
 
-    </main>
+      {/* </div>  */}
 
-        {/* </div>  */}
-    
-    {showAddModal && (
-        <AddServiceModal
-            onClose={closeAddModal}
-            onAdd={handleAddService}
+      {showAddModal && (
+        <AddtaskModal onClose={closeAddModal} onAdd={handleAddtask} />
+      )}
+
+      {showEditModal && selectedtask && (
+        <EdittaskModal
+          task={selectedtask}
+          onClose={closeEditModal}
+          onEdit={handleEdittask}
         />
-    )}
-
-    {showEditModal && selectedService && (
-        <EditServiceModal
-            service={selectedService}
-            onClose={closeEditModal}
-            onEdit={handleEditService}
-        />
-    )}
-
+      )}
     </div>
-    );
+  );
 }
 
 export default App;

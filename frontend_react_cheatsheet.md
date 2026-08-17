@@ -265,10 +265,10 @@ response.json()
 
 
 גרסה בטוחה יותר:
-const [services, setservices] = useState([])
+const [tasks, settasks] = useState([])
   useEffect(() => {
-    getServices().then((data)=> {
-      setservices(data);
+    gettasks().then((data)=> {
+      settasks(data);
       console.log(data)
     });
   }, []);
@@ -294,17 +294,17 @@ http://localhost:5000- איה השרת נמצא
 api/items - איפה הפריטים נמצאים
 
 קבלה לפי id:
-const [service, setService] = useState(null)
+const [task, settask] = useState(null)
   useEffect(() => {
-  getService(2).then((data) => {
-    setService(data);
+  gettask(2).then((data) => {
+    settask(data);
     console.log(data)
   });
 }, []);
-async function getService(id) {
+async function gettask(id) {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/services/${id}`
+      `http://localhost:5000/api/tasks/${id}`
     );
 
     if (!response.ok) {
@@ -323,30 +323,30 @@ async function getService(id) {
 9. POST עם fetch
 ============================================================
 אני משתמשת ב־POST עם fetch כשאני רוצה לשלוח מידע מה־Frontend לשרת כדי ליצור משהו חדש.
-  const [newService, setNewService] = useState(null)
+  const [newtask, setNewtask] = useState(null)
   useEffect(() => {
-  createService({
+  createtask({
   name: "Test API",
   status: "healthy",
   responseTime: 100,
   errors: 0
 }).then((data) => {
-    setNewService(data);
+    setNewtask(data);
     console.log(data)
   });
 }, []);
 
-async function createService(service) {
+async function createtask(task) {
   try {
-    // console.log(service)
+    // console.log(task)
     const response = await fetch(
-      "http://localhost:5000/api/services",
+      "http://localhost:5000/api/tasks",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(service),
+        body: JSON.stringify(task),
       }
     );
     // console.log(response.ok)
@@ -407,22 +407,22 @@ async function createItem(item) {
 10. PUT
 ============================================================
 עדכון משהו שכבר קיים בשרת
- const [updatedService, setUpdatedService] = useState(null)
+ const [updatedtask, setUpdatedtask] = useState(null)
   useEffect(() => {
-  updateService(2,{
+  updatetask(2,{
   name: "Test API",
   status: "healthy",
   responseTime: 200,
   errors: 0
 }).then((data) => {
-    setUpdatedService(data);
+    setUpdatedtask(data);
     console.log(data)
   });
 }, []);
-async function updateService(id, service) {
+async function updatetask(id, task) {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/services/${id}`,
+      `http://localhost:5000/api/tasks/${id}`,
       {
         method: "PUT",
 
@@ -430,7 +430,7 @@ async function updateService(id, service) {
           "Content-Type": "application/json",
         },
 
-        body: JSON.stringify(service),
+        body: JSON.stringify(task),
       }
     );
 
@@ -795,7 +795,7 @@ response.data כבר מכיל את הנתונים.
 
 
 ============================================================
-24. API Service מסודר
+24. API task מסודר
 ============================================================
 צורה מסודרת יותר
 import axios from "axios";
@@ -2122,14 +2122,14 @@ npm run dev
     npm install bootstrap-icons
 
     בשביל הציור של הפח ובקובץ main import "bootstrap-icons/font/bootstrap-icons.css";
-    כדי להעתיק קוד מגיט האב ניכנס לטרמינל git clone https://github.com/talStamker/Services.git
-    cd Services
+    כדי להעתיק קוד מגיט האב ניכנס לטרמינל git clone https://github.com/talStamker/tasks.git
+    cd tasks
     git remote remove origin
     git remote add origin https://github.com/talStamker/Incidents.git
-    Get-ChildItem -Recurse -File | Where-Object { $_.Name -like "*Service*" } | Rename-Item -NewName { $_.Name -replace "Service", "Incident" }
+    Get-ChildItem -Recurse -File | Where-Object { $_.Name -like "*task*" } | Rename-Item -NewName { $_.Name -replace "task", "Incident" }
     משנים את שם התיקייה ב-explorer
   צריך לעשותnpm install
-שינוי כל שמותהקבצים Get-ChildItem -Recurse | Sort-Object FullName -Descending | Where-Object { $_.Name -like "*Service*" } | Rename-Item -NewName { $_.Name -replace "Service", "Incident" }
+שינוי כל שמותהקבצים Get-ChildItem -Recurse | Sort-Object FullName -Descending | Where-Object { $_.Name -like "*task*" } | Rename-Item -NewName { $_.Name -replace "task", "Incident" }
 שינוי תיקיות
 http://localhost:5173/
 http://localhost:5000/api/incidents

@@ -1,16 +1,16 @@
-.service-filter {
+.task-filter {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-.service-filter label {
+.task-filter label {
     font-size: 14px;
     font-weight: 500;
     color: #333;
 }
 
-.service-filter select {
+.task-filter select {
     padding: 7px 10px;
 
     border: 1px solid #ced4da;
@@ -25,7 +25,7 @@
     outline: none;
 }
 
-.service-filter select:focus {
+.task-filter select:focus {
     border-color: #198754;
     box-shadow: 0 0 0 2px rgba(25, 135, 84, 0.15);
 }
