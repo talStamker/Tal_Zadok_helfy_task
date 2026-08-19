@@ -1,6 +1,6 @@
-import "./taskFilter.css";
+import "./TaskFilter.css";
 
-export default function taskFilter({ value, onChange }) {
+export default function TaskFilter({ value, onChange }) {
     return (
         <div className="task-filter">
             <label htmlFor="status-filter">Status</label>

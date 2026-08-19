@@ -1,7 +1,7 @@
 
 import TaskModal from "../TaskModal";
 
-export default function EdittaskModal({
+export default function EditTaskModal({
     task,
     onClose,
     onEdit

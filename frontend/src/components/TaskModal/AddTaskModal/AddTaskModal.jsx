@@ -1,7 +1,7 @@
 
-import TaskModal from "../taskModal";
+import TaskModal from "../TaskModal";
 
-export default function AddtaskModal({ onClose, onAdd }) {
+export default function AddTaskModal({ onClose, onAdd }) {
 
     const handleAdd = (newtask) => {
         onAdd(newtask);

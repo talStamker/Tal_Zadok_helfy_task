@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 
-import { gettasks, createtask, updatetask, deletetask ,updatetaskforPatch} from "./api/tasksApi";
+import { gettasks, createtask, updatetask, deletetask ,updatetaskforPatch} from "./api/TasksApi";
 
-import TaskList from "./components/taskList/taskList";
-import Tasksidebar from "./components/Tasksidebar/Tasksidebar";
-import AddtaskModal from "./components/taskModal/add/AddtaskModal";
-import EdittaskModal from "./components/taskModal/edit/EdittaskModal";
+import TaskList from "./components/TaskList/TaskList";
+import TaskSidebar from "./components/TaskSidebar/TaskSidebar";
+import AddTaskModal from "./components/TaskModal/AddTaskModal/AddTaskModal";
+import EditTaskModal from "./components/TaskModal/EditTaskModal/EditTaskModal";
 
 import "./App.css";
 
@@ -31,6 +31,9 @@ function App() {
   // Error message
   const [error, setError] = useState("");
 
+  // loading massage
+  const [loading, setLoading] = useState(false)
+
   // =========================
   // GET tasks
   // =========================
@@ -42,7 +45,7 @@ function App() {
   async function loadtasks() {
     try {
       setError("");
-
+      setLoading(true)
       const data = await gettasks(filters.search, filters.status);
 
       settasks(data);
@@ -50,6 +53,8 @@ function App() {
       console.error(error);
 
       setError("Failed to load tasks");
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -143,6 +148,7 @@ function App() {
       await updatetaskforPatch(task.id, {
         completed: !task.completed,
       });
+      await loadtasks();
     } catch (error) {
       console.error(error);
     }
@@ -153,7 +159,7 @@ function App() {
 
   return (
     <div className="app">
-      <Tasksidebar onFilterChange={setFilters} />
+      <TaskSidebar onFilterChange={setFilters} />
 
       <main className="main-content">
         <TaskList
@@ -163,17 +169,18 @@ function App() {
           onDelete={handleDeletetask}
           isError={error}
           onToggle = {handleToggle}
+          loading = {loading}
         />
       </main>
 
       {/* </div>  */}
 
       {showAddModal && (
-        <AddtaskModal onClose={closeAddModal} onAdd={handleAddtask} />
+        <AddTaskModal onClose={closeAddModal} onAdd={handleAddtask} />
       )}
 
       {showEditModal && selectedtask && (
-        <EdittaskModal
+        <EditTaskModal
           task={selectedtask}
           onClose={closeEditModal}
           onEdit={handleEdittask}

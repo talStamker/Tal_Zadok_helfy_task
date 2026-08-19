@@ -1,10 +1,11 @@
-import EditButton from "../buttons/editButton/EditButton";
-import DeleteButton from "../buttons/deleteButton/DeleteButton";
+import EditButton from "../../Buttons/EditButton/EditButton";
+import DeleteButton from "../../Buttons/DeleteButton/DeleteButton";
 import "./Task.css";
+import TaskStatus from "./TaskStatus/TaskStatus"
 
 export default function Task({ task, onEdit, onDelete, onToggle }) {
   return (
-    <div className="task-card">
+    <div className={`task-card task-${task.priority}`}>
       <div className="task-info">
         <h3>{task.title}</h3>
         <div className="container">
@@ -15,16 +16,9 @@ export default function Task({ task, onEdit, onDelete, onToggle }) {
             readOnly
           ></textarea>
           <div>
-            <select
-              value={task.completed ? "completed" : "pending"}
-              onChange={() => onToggle(task)}
-              className="status-select"
-            >
-              <option value="pending">Pending</option>
-              <option value="completed">Completed</option>
-            </select>
-            
-
+            <TaskStatus
+            completed = {task.completed}
+            onChange = {() => onToggle(task)}></TaskStatus>
             <p>priority: {task.priority} </p>
             {console.log(task.completed)}
             <p>Created At: {task.createdAt.split("-").reverse().join("/")}</p>

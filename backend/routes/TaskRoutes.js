@@ -38,6 +38,7 @@ let tasks = [
   },
   
 ];
+// GET    /api/tasks
 const gettasks = (req, res) => {
   const { search, status } = req.query;
 
@@ -48,7 +49,7 @@ const gettasks = (req, res) => {
       task.title.toLowerCase().includes(search.toLowerCase()) || task.description.toLowerCase().includes(search.toLowerCase()),
     );
   }
-  const completed = status == "true"
+  const completed = status === "true"
   if (status) {
     result = result.filter(
       (task) => task.completed === completed,
@@ -57,7 +58,7 @@ const gettasks = (req, res) => {
 
   res.json(result);
 };
-
+// GET    /api/tasks/:id
 const gettaskById = (req, res) => {
   const id = Number(req.params.id);
 
@@ -71,13 +72,23 @@ const gettaskById = (req, res) => {
 
   res.json(task);
 };
-
+// POST   /api/tasks
 const createtask = (req, res) => {
   const { title, description, completed, priority } = req.body;
 
-  if (!title) {
+  if (!title || !title.trim()) {
     return res.status(400).json({
-      message: "Name is required",
+      message: "Title is required",
+    });
+  }
+  if (!["low","medium","high"].includes(priority)){
+    return res.status(400).json({
+      message: "Invalid priority",
+    });
+  }
+  if (completed !== undefined && typeof completed !== "boolean") {
+     return res.status(400).json({
+      message: "Completed must be a boolean",
     });
   }
   const now = new Date();
@@ -96,7 +107,7 @@ const createtask = (req, res) => {
 
   res.status(201).json(newtask);
 };
-
+// PUT    /api/tasks/:id
 const updatetask = (req, res) => {
   const id = Number(req.params.id);
 
@@ -110,13 +121,31 @@ const updatetask = (req, res) => {
 
   const { title, description, completed, priority } = req.body;
 
+  if (title !== undefined && !title.trim()) {
+     return res.status(404).json({
+      message: "Title cannot be empty",
+    });
+  }
+  if (priority !== undefined && !["low","medium","high"].includes(priority)) {
+     return res.status(404).json({
+      message: "Invalid priority",
+    });
+  }
+  if (completed !== undefined && typeof completed !== "boolean") {
+     return res.status(404).json({
+      message: "Completed must be a boolean",
+    });
+  }
+
   if (title !== undefined) task.title = title;
   if (description !== undefined) task.description = description;
   if (completed !== undefined) task.completed = completed;
   if (priority !== undefined) task.priority = priority;
 
+
   res.json(task);
 };
+// PATCH    /api/tasks/:id
 const updatetaskForPatch = (req, res) => {
   const id = Number(req.params.id);
 
@@ -132,7 +161,7 @@ const updatetaskForPatch = (req, res) => {
 
   res.json(task);
 };
-
+//DELETE /api/tasks/:id
 const deletetask = (req, res) => {
   const id = Number(req.params.id);
 

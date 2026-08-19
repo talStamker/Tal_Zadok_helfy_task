@@ -1,33 +1,70 @@
-import React from "react";
-import "./taskList.css";
-import Task from "./task";
-import AddButton from "../buttons/addButton/AddButton";
+import { useEffect, useRef } from "react";
+import "./TaskList.css";
+import Task from "./Task/Task";
+import AddButton from "../Buttons/AddButton/AddButton";
 
-export default function TaskList({ tasks, onAdd, onEdit, onDelete, isError,onToggle }) {
-  if (isError) {
-    return <div>{isError}</div>;
-  }
-  const handleScroll = (e) => {
-    const container = e.currentTarget;
-    if (container.scrollTop  + container.clientHeight >= container.scrollHeight - 10){
-      container.scrollTop = 0
+export default function TaskList({
+  tasks,
+  onAdd,
+  onEdit,
+  onDelete,
+  isError,
+  onToggle,
+  loading,
+}) {
+  const scrollRef = useRef(null);
+  useEffect(() => {
+    const container = scrollRef.current;
+
+    if (
+      !container ||
+      !Array.isArray(tasks) ||
+      tasks.length === 0 ||
+      loading ||
+      isError
+    ) {
+      return;
     }
-  }
 
-
+    let animationId;
+    let lastTime = 0;
+    const scroll = (time) => {
+      if (lastTime === 0) {
+        lastTime = time;
+      }
+      const deltaTime = time - lastTime;
+      if (deltaTime >= 50) {
+        container.scrollTop += 1;
+        lastTime = time;
+      }
+      if (container.scrollTop >= container.scrollHeight / 2) {
+        container.scrollTop = 0;
+      }
+      animationId = requestAnimationFrame(scroll);
+    };
+    animationId = requestAnimationFrame(scroll);
+    return () => {
+      cancelAnimationFrame(animationId);
+    };
+  }, [tasks, loading, isError]);
+  const duplicatedTasks = [...tasks, ...tasks];
   return (
     <section className="task-list-section">
       <div className="task-list-container">
         <div>
-          <h2>tasks</h2>
+          <h2>Tasks</h2>
 
           <AddButton onClick={onAdd} />
         </div>
-        <div className="task-list-scroll" onScroll={handleScroll}>
-          {Array.isArray(tasks) && tasks.length > 0 ? (
-            tasks.map((task) => (
+        <div className="task-list-scroll" ref={scrollRef}>
+          {loading ? (
+            <div>Loading tasks...</div>
+          ) : isError ? (
+            <h3>{isError}</h3>
+          ) : Array.isArray(tasks) && tasks.length > 0 ? (
+            duplicatedTasks.map((task, index) => (
               <Task
-                key={task.id}
+                key={`${task.id}-${index}`}
                 task={task}
                 onEdit={onEdit}
                 onDelete={onDelete}

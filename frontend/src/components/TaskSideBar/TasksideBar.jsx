@@ -1,9 +1,9 @@
 import { useState } from "react";
-import "./tasksidebar.css";
-import Tasksearch from "./Tasksearch/Tasksearch";
+import "./TaskSidebar.css";
+import TaskSearch from "./TaskSearch/TaskSearch";
 import TaskFilter from "./TaskFilter/TaskFilter";
 
-export default function Tasksidebar({ onFilterChange }) {
+export default function TaskSidebar({ onFilterChange }) {
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("");
 
@@ -41,7 +41,7 @@ export default function Tasksidebar({ onFilterChange }) {
             <h3>Filters</h3>
 
             <div className="sidebar-section">
-                <Tasksearch
+                <TaskSearch
                     value={search}
                     onChange={handleSearchChange}
                 />

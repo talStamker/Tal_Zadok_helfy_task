@@ -1,6 +1,6 @@
-import "./tasksearch.css";
+import "./TaskSearch.css";
 
-export default function tasksearch({ value, onChange }) {
+export default function TaskSearch({ value, onChange }) {
     return (
         <div className="task-search">
             <i className="bi bi-search"></i>

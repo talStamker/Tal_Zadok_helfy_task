@@ -1,7 +1,4 @@
-/* .delete-button{
-    pointer-events: none;
-    z-index: -1;
-} */
+
  .delete-button {
     min-width: 60px;
     height: 30px;

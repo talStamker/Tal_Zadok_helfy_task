@@ -1,7 +1,7 @@
 import { useState } from "react";
-import "./taskModal.css";
-
-export default function taskView({
+import "./TaskModal.css";
+import TaskStatus from "../TaskList/Task/TaskStatus/TaskStatus"
+export default function TaskModal({
     mode,
     task,
     onClose,
@@ -90,13 +90,16 @@ export default function taskView({
                     </div>
                     {isEdit && (<div className="form-group">
                         <label>Completed</label>
-                        <select
+                        <TaskStatus 
+                        completed = {completed}
+                        onChange = {(value) => setCompleted(value)}></TaskStatus>
+                        {/* <select
                             value={completed}
                             onChange={(e) => setCompleted(e.target.value)}
                         >
                             <option value="true">true</option>
                             <option value="false">false</option>
-                        </select>
+                        </select> */}
                     </div>)}
                     
                             

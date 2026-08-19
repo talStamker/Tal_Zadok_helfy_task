@@ -1,0 +1,6 @@
+.task-status {
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}

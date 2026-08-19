@@ -12,7 +12,7 @@ async function gettasks(search = "", status = "") {
     }
 
     const response = await fetch(
-      `http://localhost:5000/api/tasks?${params.toString()}`
+      `http://localhost:4000/api/tasks?${params.toString()}`
     );
 
     if (!response.ok) {
@@ -30,7 +30,7 @@ async function gettasks(search = "", status = "") {
 async function gettask(id) {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/tasks/${id}`
+      `http://localhost:4000/api/tasks/${id}`
     );
 
     if (!response.ok) {
@@ -50,7 +50,7 @@ async function createtask(task) {
   try {
     // console.log(task)
     const response = await fetch(
-      "http://localhost:5000/api/tasks",
+      "http://localhost:4000/api/tasks",
       {
         method: "POST",
         headers: {
@@ -77,7 +77,7 @@ async function createtask(task) {
 async function updatetask(id, task) {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/tasks/${id}`,
+      `http://localhost:4000/api/tasks/${id}`,
       {
         method: "PUT",
 
@@ -105,7 +105,7 @@ async function updatetask(id, task) {
 async function updatetaskforPatch(id, task) {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/tasks/${id}/toggle`,
+      `http://localhost:4000/api/tasks/${id}/toggle`,
       {
         method: "PATCH",
 
@@ -130,11 +130,10 @@ async function updatetaskforPatch(id, task) {
   }
 }
 //DELETE /api/tasks/:id
-
 async function deletetask(id) {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/tasks/${id}`,
+      `http://localhost:4000/api/tasks/${id}`,
       {
         method: "DELETE",
       }
