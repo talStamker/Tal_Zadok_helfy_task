@@ -1,6 +1,6 @@
 import "./TaskStatus.css";
 
-export default function TaskStatus({completed, onChange }) {
+export default function TaskStatus({ completed, onChange }) {
   return (
     <select
       value={completed ? "completed" : "pending"}

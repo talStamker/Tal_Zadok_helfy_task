@@ -12,14 +12,15 @@ export default function TaskList({
   onToggle,
   loading,
 }) {
+  //scroll tasks
   const scrollRef = useRef(null);
+
   useEffect(() => {
     const container = scrollRef.current;
-
     if (
       !container ||
       !Array.isArray(tasks) ||
-      tasks.length === 0 ||
+      tasks.length <= 1 ||
       loading ||
       isError
     ) {
@@ -28,6 +29,7 @@ export default function TaskList({
 
     let animationId;
     let lastTime = 0;
+
     const scroll = (time) => {
       if (lastTime === 0) {
         lastTime = time;
@@ -42,38 +44,44 @@ export default function TaskList({
       }
       animationId = requestAnimationFrame(scroll);
     };
+
     animationId = requestAnimationFrame(scroll);
+
     return () => {
       cancelAnimationFrame(animationId);
     };
   }, [tasks, loading, isError]);
-  const duplicatedTasks = [...tasks, ...tasks];
+
+  const duplicatedTasks = tasks.length > 1 ? [...tasks, ...tasks] : tasks;
+  //content if-s
+  let content;
+  if (loading) {
+    content = <div>Loading tasks...</div>;
+  } else if (isError) {
+    content = <h3>{isError}</h3>;
+  } else if (Array.isArray(tasks) && tasks.length > 0) {
+    content = duplicatedTasks.map((task, index) => (
+      <Task
+        key={`${task.id}-${index}`}
+        task={task}
+        onEdit={onEdit}
+        onDelete={onDelete}
+        onToggle={onToggle}
+      />
+    ));
+  } else {
+    content = <h3>No tasks</h3>;
+  }
+
   return (
     <section className="task-list-section">
       <div className="task-list-container">
         <div>
           <h2>Tasks</h2>
-
           <AddButton onClick={onAdd} />
         </div>
         <div className="task-list-scroll" ref={scrollRef}>
-          {loading ? (
-            <div>Loading tasks...</div>
-          ) : isError ? (
-            <h3>{isError}</h3>
-          ) : Array.isArray(tasks) && tasks.length > 0 ? (
-            duplicatedTasks.map((task, index) => (
-              <Task
-                key={`${task.id}-${index}`}
-                task={task}
-                onEdit={onEdit}
-                onDelete={onDelete}
-                onToggle={onToggle}
-              />
-            ))
-          ) : (
-            <h3>No tasks</h3>
-          )}
+          {content}
         </div>
       </div>
     </section>

@@ -4,64 +4,55 @@ import TaskSearch from "./TaskSearch/TaskSearch";
 import TaskFilter from "./TaskFilter/TaskFilter";
 
 export default function TaskSidebar({ onFilterChange }) {
-    const [search, setSearch] = useState("");
-    const [status, setStatus] = useState("");
+  //search context
+  const [search, setSearch] = useState("");
+  // status value
+  const [status, setStatus] = useState("");
+  // on search
+  const handleSearchChange = (value) => {
+    setSearch(value);
 
-    const handleSearchChange = (value) => {
-        setSearch(value);
+    onFilterChange({
+      search: value,
+      status: status,
+    });
+  };
+  // on status changes
+  const handleStatusChange = (value) => {
+    setStatus(value);
 
-        onFilterChange({
-            search: value,
-            status: status
-        });
-    };
+    onFilterChange({
+      search: search,
+      status: value,
+    });
+  };
+  // clear the filter
+  const clearFilters = () => {
+    setSearch("");
+    setStatus("");
 
-    const handleStatusChange = (value) => {
-        setStatus(value);
+    onFilterChange({
+      search: "",
+      status: "",
+    });
+  };
 
-        onFilterChange({
-            search: search,
-            status: value
-        });
-    };
-
-    const clearFilters = () => {
-        setSearch("");
-        setStatus("");
-
-        onFilterChange({
-            search: "",
-            status: ""
-        });
-    };
-
-    return (
-        <aside className="task-sidebar">
-
-            <h3>Filters</h3>
-
-            <div className="sidebar-section">
-                <TaskSearch
-                    value={search}
-                    onChange={handleSearchChange}
-                />
-            </div>
-
-            <div className="sidebar-section">
-                <TaskFilter
-                    value={status}
-                    onChange={handleStatusChange}
-                />
-            </div>
-
-            <button
-                type="button"
-                className="clear-filters-button"
-                onClick={clearFilters}
-            >
-                Clear Filters
-            </button>
-
-        </aside>
-    );
+  return (
+    <aside className="task-sidebar">
+      <h3>Filters</h3>
+      <div className="sidebar-section">
+        <TaskSearch value={search} onChange={handleSearchChange} />
+      </div>
+      <div className="sidebar-section">
+        <TaskFilter value={status} onChange={handleStatusChange} />
+      </div>
+      <button
+        type="button"
+        className="clear-filters-button"
+        onClick={clearFilters}
+      >
+        Clear Filters
+      </button>
+    </aside>
+  );
 }

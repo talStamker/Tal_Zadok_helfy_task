@@ -1,7 +1,7 @@
 import EditButton from "../../Buttons/EditButton/EditButton";
 import DeleteButton from "../../Buttons/DeleteButton/DeleteButton";
 import "./Task.css";
-import TaskStatus from "./TaskStatus/TaskStatus"
+import TaskStatus from "./TaskStatus/TaskStatus";
 
 export default function Task({ task, onEdit, onDelete, onToggle }) {
   return (
@@ -17,18 +17,16 @@ export default function Task({ task, onEdit, onDelete, onToggle }) {
           ></textarea>
           <div>
             <TaskStatus
-            completed = {task.completed}
-            onChange = {() => onToggle(task)}></TaskStatus>
+              completed={task.completed}
+              onChange={() => onToggle(task)}
+            ></TaskStatus>
             <p>priority: {task.priority} </p>
-            {console.log(task.completed)}
             <p>Created At: {task.createdAt.split("-").reverse().join("/")}</p>
           </div>
         </div>
       </div>
-
       <div className="task-actions">
         <EditButton onClick={() => onEdit(task)} />
-
         <DeleteButton handleDelete={() => onDelete(task.id)} />
       </div>
     </div>

@@ -39,7 +39,7 @@ let tasks = [
   
 ];
 // GET    /api/tasks
-const gettasks = (req, res) => {
+const getTasks = (req, res) => {
   const { search, status } = req.query;
 
   let result = tasks;
@@ -59,7 +59,7 @@ const gettasks = (req, res) => {
   res.json(result);
 };
 // GET    /api/tasks/:id
-const gettaskById = (req, res) => {
+const getTaskById = (req, res) => {
   const id = Number(req.params.id);
 
   const task = tasks.find((task) => task.id === id);
@@ -73,7 +73,7 @@ const gettaskById = (req, res) => {
   res.json(task);
 };
 // POST   /api/tasks
-const createtask = (req, res) => {
+const createTask = (req, res) => {
   const { title, description, completed, priority } = req.body;
 
   if (!title || !title.trim()) {
@@ -108,7 +108,7 @@ const createtask = (req, res) => {
   res.status(201).json(newtask);
 };
 // PUT    /api/tasks/:id
-const updatetask = (req, res) => {
+const updateTask = (req, res) => {
   const id = Number(req.params.id);
 
   const task = tasks.find((task) => task.id === id);
@@ -146,7 +146,7 @@ const updatetask = (req, res) => {
   res.json(task);
 };
 // PATCH    /api/tasks/:id
-const updatetaskForPatch = (req, res) => {
+const updateTaskForPatch = (req, res) => {
   const id = Number(req.params.id);
 
   const task = tasks.find((task) => task.id === id);
@@ -162,7 +162,7 @@ const updatetaskForPatch = (req, res) => {
   res.json(task);
 };
 //DELETE /api/tasks/:id
-const deletetask = (req, res) => {
+const deleteTask = (req, res) => {
   const id = Number(req.params.id);
 
   const index = tasks.findIndex((task) => task.id === id);
@@ -181,11 +181,11 @@ const deletetask = (req, res) => {
 const express = require("express");
 const router = express.Router();
 
-router.get("/", gettasks);
-router.get("/:id", gettaskById);
-router.post("/", createtask);
-router.put("/:id", updatetask);
-router.patch("/:id/toggle", updatetaskForPatch);
-router.delete("/:id", deletetask);
+router.get("/", getTasks);
+router.get("/:id", getTaskById);
+router.post("/", createTask);
+router.put("/:id", updateTask);
+router.patch("/:id/toggle", updateTaskForPatch);
+router.delete("/:id", deleteTask);
 
 module.exports = router;

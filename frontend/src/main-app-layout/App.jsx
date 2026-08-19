@@ -1,17 +1,23 @@
 import { useEffect, useState } from "react";
 
-import { gettasks, createtask, updatetask, deletetask ,updatetaskforPatch} from "./api/TasksApi";
+import {
+  getTasks,
+  createTask,
+  updateTask,
+  deleteTask,
+  updateTaskforPatch,
+} from "../services/TasksApi";
 
-import TaskList from "./components/TaskList/TaskList";
-import TaskSidebar from "./components/TaskSidebar/TaskSidebar";
-import AddTaskModal from "./components/TaskModal/AddTaskModal/AddTaskModal";
-import EditTaskModal from "./components/TaskModal/EditTaskModal/EditTaskModal";
+import TaskList from "../components/TaskList/TaskList";
+import TaskSidebar from "../components/TaskSidebar/TaskSidebar";
+import AddTaskModal from "../components/TaskModal/AddTaskModal/AddTaskModal";
+import EditTaskModal from "../components/TaskModal/EditTaskModal/EditTaskModal";
 
 import "./App.css";
 
 function App() {
   // All tasks displayed on the screen
-  const [tasks, settasks] = useState([]);
+  const [tasks, setTasks] = useState([]);
 
   // Search + filter
   const [filters, setFilters] = useState({
@@ -26,35 +32,33 @@ function App() {
   const [showEditModal, setShowEditModal] = useState(false);
 
   // task currently being edited
-  const [selectedtask, setSelectedtask] = useState(null);
+  const [selectedtask, setSelectedTask] = useState(null);
 
   // Error message
   const [error, setError] = useState("");
 
   // loading massage
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
 
   // =========================
   // GET tasks
   // =========================
 
   useEffect(() => {
-    loadtasks();
+    loadTasks();
   }, [filters]);
 
-  async function loadtasks() {
+  async function loadTasks() {
     try {
       setError("");
-      setLoading(true)
-      const data = await gettasks(filters.search, filters.status);
-
-      settasks(data);
+      setLoading(true);
+      const data = await getTasks(filters.search, filters.status);
+      setTasks(data);
     } catch (error) {
       console.error(error);
-
       setError("Failed to load tasks");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   }
 
@@ -70,19 +74,14 @@ function App() {
     setShowAddModal(false);
   }
 
-  async function handleAddtask(newtask) {
+  async function handleAddTask(newtask) {
     try {
       setError("");
-
-      await createtask(newtask);
-
+      await createTask(newtask);
       setShowAddModal(false);
-
-      // Load the list again with the current search/filter
-      await loadtasks();
+      await loadTasks();
     } catch (error) {
       console.error(error);
-
       setError("Failed to add task");
     }
   }
@@ -92,29 +91,22 @@ function App() {
   // =========================
 
   function openEditModal(task) {
-    setSelectedtask(task);
-
+    setSelectedTask(task);
     setShowEditModal(true);
   }
 
   function closeEditModal() {
     setShowEditModal(false);
-
-    setSelectedtask(null);
+    setSelectedTask(null);
   }
 
-  async function handleEdittask(updatedtask) {
+  async function handleEditTask(updatedtask) {
     try {
       setError("");
-
-      await updatetask(selectedtask.id, updatedtask);
-
+      await updateTask(selectedtask.id, updatedtask);
       setShowEditModal(false);
-
-      setSelectedtask(null);
-
-      // Load updated list
-      await loadtasks();
+      setSelectedTask(null);
+      await loadTasks();
     } catch (error) {
       console.error(error);
 
@@ -126,33 +118,32 @@ function App() {
   // DELETE
   // =========================
 
-  async function handleDeletetask(id) {
+  async function handleDeleteTask(id) {
     try {
       setError("");
-
-      await deletetask(id);
-
-      // Remove it immediately from the displayed list
-      settasks((currenttasks) => currenttasks.filter((task) => task.id !== id));
+      await deleteTask(id);
+      setTasks((currenttasks) => currenttasks.filter((task) => task.id !== id));
     } catch (error) {
       console.error(error);
-
       setError("Failed to delete task");
     }
   }
-    // =========================
+
+  // =========================
   // PATCH
   // =========================
+
   const handleToggle = async (task) => {
     try {
-      await updatetaskforPatch(task.id, {
+      await updateTaskforPatch(task.id, {
         completed: !task.completed,
       });
-      await loadtasks();
+      await loadTasks();
     } catch (error) {
       console.error(error);
     }
   };
+
   // =========================
   // RENDER
   // =========================
@@ -160,30 +151,25 @@ function App() {
   return (
     <div className="app">
       <TaskSidebar onFilterChange={setFilters} />
-
       <main className="main-content">
         <TaskList
           tasks={tasks}
           onAdd={openAddModal}
           onEdit={openEditModal}
-          onDelete={handleDeletetask}
+          onDelete={handleDeleteTask}
           isError={error}
-          onToggle = {handleToggle}
-          loading = {loading}
+          onToggle={handleToggle}
+          loading={loading}
         />
       </main>
-
-      {/* </div>  */}
-
       {showAddModal && (
-        <AddTaskModal onClose={closeAddModal} onAdd={handleAddtask} />
+        <AddTaskModal onClose={closeAddModal} onAdd={handleAddTask} />
       )}
-
       {showEditModal && selectedtask && (
         <EditTaskModal
           task={selectedtask}
           onClose={closeEditModal}
-          onEdit={handleEdittask}
+          onEdit={handleEditTask}
         />
       )}
     </div>
