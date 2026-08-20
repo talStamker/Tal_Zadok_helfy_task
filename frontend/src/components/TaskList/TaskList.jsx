@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./TaskList.css";
 import Task from "./Task/Task";
 import AddButton from "../Buttons/AddButton/AddButton";
@@ -11,6 +11,7 @@ export default function TaskList({
   isError,
   onToggle,
   loading,
+  onReorderTasks,
 }) {
   //scroll tasks
   const scrollRef = useRef(null);
@@ -52,6 +53,34 @@ export default function TaskList({
     };
   }, [tasks, loading, isError]);
 
+  const [draggedTaskId, setDraggedTaskId] = useState(null);
+
+  const handleDragStart = (taskId) => {
+    setDraggedTaskId(taskId);
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+  };
+
+  const handleDrop = (targetTaskId) => {
+    if (draggedTaskId === targetTaskId) {
+      return;
+    }
+
+    const draggedIndex = tasks.findIndex((task) => task.id === draggedTaskId);
+
+    const targetIndex = tasks.findIndex((task) => task.id === targetTaskId);
+
+    const newTasks = [...tasks];
+
+    const [draggedTask] = newTasks.splice(draggedIndex, 1);
+
+    newTasks.splice(targetIndex, 0, draggedTask);
+
+    onReorderTasks(newTasks);
+    setDraggedTaskId(null);
+  };
   const duplicatedTasks = tasks.length > 1 ? [...tasks, ...tasks] : tasks;
   //content if-s
   let content;
@@ -67,6 +96,9 @@ export default function TaskList({
         onEdit={onEdit}
         onDelete={onDelete}
         onToggle={onToggle}
+        onDragStart={handleDragStart}
+        onDragOver={handleDragOver}
+        onDrop={handleDrop}
       />
     ));
   } else {

@@ -2,7 +2,7 @@
 // GET /api/tasks
 // =========================
 
-async function getTasks(search = "", status = "") {
+async function getTasks(search = "", status = "", sort = "") {
   try {
     const params = new URLSearchParams();
     if (search) {
@@ -10,6 +10,9 @@ async function getTasks(search = "", status = "") {
     }
     if (status) {
       params.append("status", status);
+    }
+    if (sort) {
+      params.append("sort", sort);
     }
     const response = await fetch(
       `http://localhost:4000/api/tasks?${params.toString()}`,

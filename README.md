@@ -49,15 +49,24 @@ Optional query parameters:
 ```text
 search
 status
+sort
 ```
 
-task include in title or description
+search - searches in the task title or description
+status - filters by completion status (`true` or `false`)
+sort - sorts by `date`, `priority`, or `title`
 Example:
 
 ```http
-GET /api/tasks?search=task&status=true
+GET /api/tasks?search=task&status=true&sort=date
 ```
+### Get a task by ID
 
+```http
+GET /api/tasks/:id
+Example:
+
+GET /api/tasks/1
 ### Create a task
 
 ```http
@@ -68,9 +77,13 @@ Request body:
 
 ```json
 {
+  "id": 1,
   "title": "Complete assignment",
   "description": "Finish the task manager assignment",
-  "priority": "high"
+  "completed": false,
+  "createdAt": "2026-08-20",
+  "priority": "high",
+  "dueDate": "2026-08-30"
 }
 ```
 
@@ -87,11 +100,24 @@ DELETE /api/tasks/:id
 ```
 
 ### Toggle task completion
+
 change just the status of the task
+
 ```http
 PATCH /api/tasks/:id/toggle
 ```
 
+#### 2. Validation
+זה משהו שכדאי מאוד לתעד, כי השקעת בזה גם ב־frontend וגם ב־backend:
+
+```markdown
+## Validation
+
+- Title is required and cannot be empty.
+- Priority must be `low`, `medium`, or `high`.
+- Completed must be a boolean.
+- Due date must use `YYYY-MM-DD` format.
+- Due date must be today or a future date.
 ## Assumptions & Design Decisions
 
 - Tasks are managed through the provided REST API.
@@ -101,6 +127,8 @@ PATCH /api/tasks/:id/toggle
 - When there is only one task, it is not duplicated to avoid displaying the same task twice.
 - Regular CSS is used for styling without a CSS framework.
 - API requests are separated into a dedicated service file.
+- Tasks can be reordered using native HTML5 Drag & Drop.
+- Loading and error states are displayed when fetching or updating tasks.
 
 ## Time Spent
 

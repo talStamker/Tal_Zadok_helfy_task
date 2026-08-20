@@ -10,6 +10,8 @@ export default function TaskModal({ mode, task, onClose, onSubmit }) {
   const [priority, setPriority] = useState(task?.priority ?? "low");
   // status task
   const [completed, setCompleted] = useState(task?.completed ?? false);
+  // due date
+  const [dueDate, setDueDate] = useState(task?.dueDate || "");
   //edit and add indicator
   const isEdit = mode === "edit";
   // error text
@@ -17,7 +19,16 @@ export default function TaskModal({ mode, task, onClose, onSubmit }) {
   // on submit
   const handleSubmit = () => {
     if (!title.trim()) {
-      setError("Please fill in all fields");
+      setError("Title date is required");
+      return;
+    }
+    if (!dueDate) {
+      setError("Due date is required");
+      return;
+    }
+    const today = new Date().toISOString().split("T")[0];
+    if (dueDate < today) {
+      setError("Due date must be today or later");
       return;
     }
     setError("");
@@ -26,6 +37,7 @@ export default function TaskModal({ mode, task, onClose, onSubmit }) {
       description: description.trim(),
       priority,
       completed,
+      dueDate,
     };
     onSubmit(taskData);
   };
@@ -49,7 +61,6 @@ export default function TaskModal({ mode, task, onClose, onSubmit }) {
               placeholder="Enter task title"
               required
             />
-            {error && <p className="error-message">{error}</p>}
           </div>
           <div className="form-group">
             <label>Description</label>
@@ -71,6 +82,16 @@ export default function TaskModal({ mode, task, onClose, onSubmit }) {
               <option value="high">high</option>
             </select>
           </div>
+          <div className="form-group">
+            <label>Due Date</label>
+            <input
+              type="date"
+              min={new Date().toISOString().split("T")[0]}
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
+              required
+            />
+          </div>
           {isEdit && (
             <div className="form-group">
               <label>Completed</label>
@@ -80,6 +101,7 @@ export default function TaskModal({ mode, task, onClose, onSubmit }) {
               ></TaskStatus>
             </div>
           )}
+          {error && <p className="error-message">{error}</p>}
         </div>
         <div className="modal-footer">
           <button

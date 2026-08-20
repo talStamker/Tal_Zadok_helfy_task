@@ -52,7 +52,7 @@ function App() {
     try {
       setError("");
       setLoading(true);
-      const data = await getTasks(filters.search, filters.status);
+      const data = await getTasks(filters.search, filters.status, filters.sort);
       setTasks(data);
     } catch (error) {
       console.error(error);
@@ -145,12 +145,22 @@ function App() {
   };
 
   // =========================
+  // ReorderTasks
+  // =========================
+
+  const handleReorderTasks = (newTasks) => {
+    setTasks(newTasks);
+  };
+
+  // =========================
   // RENDER
   // =========================
 
   return (
     <div className="app">
-      <TaskSidebar onFilterChange={setFilters} />
+      <TaskSidebar
+        onFilterChange={setFilters}
+      />
       <main className="main-content">
         <TaskList
           tasks={tasks}
@@ -160,6 +170,7 @@ function App() {
           isError={error}
           onToggle={handleToggle}
           loading={loading}
+          onReorderTasks={handleReorderTasks}
         />
       </main>
       {showAddModal && (
